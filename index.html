@@ -1,0 +1,317 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CineVault Movies</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: #090d16;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+header {
+  background: #111827;
+  padding: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.logo {
+  color: #eab308;
+  font-size: 25px;
+  font-weight: bold;
+}
+
+nav {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.hero {
+  padding: 65px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #172554, #111827, #450a0a);
+}
+
+.hero h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+}
+
+.hero p {
+  color: #d1d5db;
+  margin-bottom: 20px;
+}
+
+.search {
+  width: 90%;
+  max-width: 450px;
+  padding: 14px;
+  border-radius: 8px;
+  border: none;
+  font-size: 16px;
+}
+
+.categories {
+  padding: 25px 15px;
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.categories button {
+  background: #1f2937;
+  color: white;
+  border: 1px solid #374151;
+  padding: 10px 16px;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.categories button.active,
+.categories button:hover {
+  background: #eab308;
+  color: black;
+}
+
+.section {
+  padding: 20px;
+}
+
+.section h2 {
+  margin-bottom: 20px;
+  border-left: 4px solid #eab308;
+  padding-left: 12px;
+}
+
+.movies {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 18px;
+}
+
+.movie {
+  background: #111827;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid #263244;
+}
+
+.poster {
+  height: 190px;
+  background: linear-gradient(135deg, #1e3a8a, #7c2d12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 42px;
+}
+
+.movie-info {
+  padding: 12px;
+}
+
+.movie-info h3 {
+  font-size: 15px;
+  margin-bottom: 8px;
+}
+
+.movie-info p {
+  color: #9ca3af;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.watch {
+  display: block;
+  background: #eab308;
+  color: black;
+  padding: 9px;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 13px;
+}
+
+.empty {
+  color: #9ca3af;
+  padding: 20px 0;
+  display: none;
+}
+
+footer {
+  margin-top: 40px;
+  padding: 25px;
+  text-align: center;
+  background: #111827;
+  color: #9ca3af;
+  font-size: 13px;
+}
+
+@media(max-width: 480px) {
+  .hero h1 {
+    font-size: 29px;
+  }
+  .movies {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">CINEVAULT</div>
+  <nav>
+    <a href="#">Home</a>
+    <a href="#movies">Movies</a>
+    <a href="#categories">Categories</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Welcome to CineVault</h1>
+  <p>Your ultimate destination for entertainment.</p>
+  <input
+    class="search"
+    id="search"
+    type="text"
+    placeholder="Search movies..."
+  >
+</section>
+
+<section class="categories" id="categories">
+  <button class="active" onclick="filterMovies('All',this)">All</button>
+  <button onclick="filterMovies('Nigerian',this)">Nigerian</button>
+  <button onclick="filterMovies('Hollywood',this)">Hollywood</button>
+  <button onclick="filterMovies('Bollywood',this)">Bollywood</button>
+  <button onclick="filterMovies('Football',this)">Football</button>
+  <button onclick="filterMovies('Series',this)">Series</button>
+</section>
+
+<section class="section" id="movies">
+  <h2>Explore Entertainment</h2>
+
+  <div class="movies" id="movieList">
+
+    <article class="movie" data-category="Nigerian">
+      <div class="poster">🎬</div>
+      <div class="movie-info">
+        <h3>Nigerian Movies</h3>
+        <p>Nollywood collection</p>
+        <a class="watch" href="#">Explore</a>
+      </div>
+    </article>
+
+    <article class="movie" data-category="Hollywood">
+      <div class="poster">🎥</div>
+      <div class="movie-info">
+        <h3>Hollywood Movies</h3>
+        <p>International cinema</p>
+        <a class="watch" href="#">Explore</a>
+      </div>
+    </article>
+
+    <article class="movie" data-category="Bollywood">
+      <div class="poster">🍿</div>
+      <div class="movie-info">
+        <h3>Bollywood Movies</h3>
+        <p>Indian cinema</p>
+        <a class="watch" href="#">Explore</a>
+      </div>
+    </article>
+
+    <article class="movie" data-category="Football">
+      <div class="poster">⚽</div>
+      <div class="movie-info">
+        <h3>Football</h3>
+        <p>Football entertainment</p>
+        <a class="watch" href="#">Explore</a>
+      </div>
+    </article>
+
+    <article class="movie" data-category="Series">
+      <div class="poster">📺</div>
+      <div class="movie-info">
+        <h3>TV Series</h3>
+        <p>Episodes and series</p>
+        <a class="watch" href="#">Explore</a>
+      </div>
+    </article>
+
+  </div>
+
+  <p class="empty" id="empty">No matching categories found.</p>
+</section>
+
+<footer>
+  <p>© 2026 CineVault Movies. All rights reserved.</p>
+  <p>Entertainment in one place.</p>
+</footer>
+
+<script>
+function filterMovies(category, button) {
+  document.querySelectorAll('.categories button')
+    .forEach(b => b.classList.remove('active'));
+
+  button.classList.add('active');
+
+  document.querySelectorAll('.movie').forEach(movie => {
+    movie.style.display =
+      category === 'All' ||
+      movie.dataset.category === category
+      ? 'block' : 'none';
+  });
+
+  checkEmpty();
+}
+
+document.getElementById('search').addEventListener('input', function() {
+  const query = this.value.toLowerCase();
+
+  document.querySelectorAll('.movie').forEach(movie => {
+    movie.style.display =
+      movie.innerText.toLowerCase().includes(query)
+      ? 'block' : 'none';
+  });
+
+  document.querySelectorAll('.categories button')
+    .forEach(b => b.classList.remove('active'));
+
+  checkEmpty();
+});
+
+function checkEmpty() {
+  const visible = [...document.querySelectorAll('.movie')]
+    .some(movie => movie.style.display !== 'none');
+
+  document.getElementById('empty').style.display =
+    visible ? 'none' : 'block';
+}
+</script>
+
+</body>
+    </html>
+    
